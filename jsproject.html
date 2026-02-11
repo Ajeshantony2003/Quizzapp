@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jsproject</title>
+</head>
+<body>
+    <div class="container">
+    <h1>signin</h1>
+    
+    <form id="signform">
+        <table>
+       <tr><td> <input type="text" id="username" placeholder="username" required></td></tr>
+        <tr><td><input type="password" id="password" placeholder="password" required></td></tr>
+        <tr><td><button type="submit">signin</button></td></tr>
+        <tr><td><a href="./jsproject1.html">login</a></td></tr>
+    </table>
+        <link rel="stylesheet" href="./jsproject.css">
+    </form>
+    </div>
+    <script>
+        document.getElementById('signform').addEventListener('submit',function(e){
+            e.preventDefault();
+            const username=document.getElementById('username').value;
+            const password=document.getElementById('password').value
+
+            if(localStorage.getItem(username))
+            {
+                aler('username already exist');
+            }else{
+                localStorage.setItem(username,password);
+                alert('signin successsfully');
+            }
+            this.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    <div class="container">
+    <h1>login</h1>
+    <form id="loginform">
+        <table>
+            <tr><td><input type="text" id="loginusername" placeholder="usernamer" required></td></tr>
+        <tr><td><input type="password" id="loginpassword" placeholder="password" required></td></tr>
+        <tr><td><button type="submit">submit</button></td></tr>
+        <tr><td><a href="./jsproject.html">signform</a></td></tr>
+        </table>
+        <link rel="stylesheet" href="./jsproject.css">
+    </form>
+    </div>
+    <script>
+        document.getElementById('loginform').addEventListener('submit',function(e){
+            e.preventDefault();
+            const username=document.getElementById('loginusername').value;
+            const passsword=document.getElementById('loginpassword').value;
+
+            const storedPassword =localStorage.getItem(username);
+
+            if(storedPassword===passsword){
+                alert('login sucessfully!');
+                 window.location.href="./simplequiz.html";
+                
+            }else{
+                alert('invalid deteails!')
+            }
+            this.reset();
+        })
+    </script>
+</body>
+</html>

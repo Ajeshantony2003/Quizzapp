@@ -1,0 +1,171 @@
+<html>
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Quiz</title>
+
+</head>
+
+    <body>
+      <link rel="stylesheet" href="./quiz.css">
+      <header>
+        <nav class="navbar">
+    <ul>
+      <li><a href="./java.html">Java</a></li>
+      <li><a href="./python.html" >Python</a></li>
+      <li><a href="./php.html">PHP</a></li>
+      <li><a href="./simplequiz.html" >js</a></li>
+    </ul>
+  </nav>
+  </header>
+
+<div class="app">
+    <h1>Simple Quiz</h1>
+    <div>
+      <h2 id="question">Question will appear here</h2>
+      <div id="answe-buttons"></div>
+      <button id="next-btn">Next</button>
+    </div>
+  </div>
+  
+
+
+  
+  <script>
+   
+const questions = [
+
+  {
+    question: "What does JVM stand for in Java?",
+    answer: [
+      { text: "Java Virtual Machine", correct: true },
+      { text: "Java Visual Method", correct: false },
+      { text: "Java Verified Module", correct: false },
+      { text: "Joint Virtual Method", correct: false },
+    ]
+  },
+  {
+    question: "Which keyword is used to create a class in Java?",
+    answer: [
+      { text: "class", correct: true },
+      { text: "Class", correct: false },
+      { text: "define", correct: false },
+      { text: "struct", correct: false },
+    ]
+  },
+  {
+    question: "Which method is the entry point of a Java program?",
+    answer: [
+      { text: "main", correct: true },
+      { text: "start", correct: false },
+      { text: "run", correct: false },
+      { text: "init", correct: false },
+    ]
+  },
+  {
+    question: "Which keyword is used to inherit a class in Java?",
+    answer: [
+      { text: "extends", correct: true },
+      { text: "inherits", correct: false },
+      { text: "implements", correct: false },
+      { text: "super", correct: false },
+    ]
+  },
+  {
+    question: "Which of the following is not a Java primitive data type?",
+    answer: [
+      { text: "String", correct: true },
+      { text: "int", correct: false },
+      { text: "boolean", correct: false },
+      { text: "char", correct: false },
+    ]
+  }
+];
+
+
+    const questionElement = document.getElementById("question");
+    const answerButtons = document.getElementById("answe-buttons");
+    const nextButton = document.getElementById("next-btn");
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      nextButton.innerHTML = "Next";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      resetState();
+      let currentQuestion = questions[currentQuestionIndex];
+      let questionNo = currentQuestionIndex + 1;
+      questionElement.innerHTML = `${questionNo}. ${currentQuestion.question}`;
+
+      currentQuestion.answer.forEach(answer => {
+        const button = document.createElement("button");
+        button.innerHTML = answer.text;
+        button.classList.add("btn");
+        button.dataset.correct = answer.correct;
+        button.addEventListener("click", selectAnswer);
+        answerButtons.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      nextButton.style.display = "none";
+      while (answerButtons.firstChild) {
+        answerButtons.removeChild(answerButtons.firstChild);
+      }
+    }
+
+    function selectAnswer(e) {
+      const selectedBtn = e.target;
+      const isCorrect = selectedBtn.dataset.correct === "true";
+
+      if (isCorrect) {
+        selectedBtn.classList.add("correct");
+        score++;
+      } else {
+        selectedBtn.classList.add("incorrect");
+      }
+
+      Array.from(answerButtons.children).forEach(button => {
+        if (button.dataset.correct === "true") {
+          button.classList.add("correct");
+        }
+        button.disabled = true;
+      });
+
+      nextButton.style.display = "block";
+    }
+
+    function showScore() {
+      resetState();
+      questionElement.innerHTML = `You scored ${score} out of ${questions.length}!`;
+      nextButton.innerHTML = "Play Again";
+      nextButton.style.display = "block";
+    }
+
+  function handleNextButton() {
+  if (currentQuestionIndex < questions.length) {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < questions.length) {
+      showQuestion();
+    } else {
+      showScore();
+    }
+  } else {
+    startQuiz(); 
+  }
+}
+
+
+    nextButton.addEventListener("click", handleNextButton);
+
+    startQuiz();
+  </script>
+  <footer>thanks for attendind</footer>
+</body>
+</html>

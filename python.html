@@ -1,0 +1,167 @@
+<html>
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Quiz</title>
+
+</head>
+
+    <body>
+      <link rel="stylesheet" href="./quiz.css">
+      <header>
+        <nav class="navbar">
+    <ul>
+      <li><a href="./java.html">Java</a></li>
+      <li><a href="./python.html">Python</a></li>
+      <li><a href="./php.html">PHP</a></li>
+       <li><a href="./simplequiz.html">js</a></li>
+    </ul>
+  </nav>
+  </header>
+
+<div class="app">
+    <h1>Simple Quiz</h1>
+    <div>
+      <h2 id="question">Question will appear here</h2>
+      <div id="answe-buttons"></div>
+      <button id="next-btn">Next</button>
+    </div>
+  </div>
+
+
+  
+  <script>
+   const questions = [
+  {
+    question: "What is the correct file extension for Python files?",
+    answer: [
+      { text: ".py", correct: true },
+      { text: ".pt", correct: false },
+      { text: ".pyt", correct: false },
+      { text: ".python", correct: false },
+    ]
+  },
+  {
+    question: "Which keyword is used to define a function in Python?",
+    answer: [
+      { text: "def", correct: true },
+      { text: "function", correct: false },
+      { text: "fun", correct: false },
+      { text: "define", correct: false },
+    ]
+  },
+  {
+    question: "Which of the following is used to insert comments in Python?",
+    answer: [
+      { text: "#", correct: true },
+      { text: "//", correct: false },
+      { text: "/* */", correct: false },
+      { text: "--", correct: false },
+    ]
+  },
+  {
+    question: "How do you create a list in Python?",
+    answer: [
+      { text: "Using square brackets []", correct: true },
+      { text: "Using parentheses ()", correct: false },
+      { text: "Using curly braces {}", correct: false },
+      { text: "Using angle brackets <>", correct: false },
+    ]
+  },
+  {
+    question: "Which of these is **not** a Python data type?",
+    answer: [
+      { text: "floaty", correct: true },
+      { text: "int", correct: false },
+      { text: "str", correct: false },
+      { text: "bool", correct: false },
+    ]
+  }
+];
+
+
+    const questionElement = document.getElementById("question");
+    const answerButtons = document.getElementById("answe-buttons");
+    const nextButton = document.getElementById("next-btn");
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      nextButton.innerHTML = "Next";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      resetState();
+      let currentQuestion = questions[currentQuestionIndex];
+      let questionNo = currentQuestionIndex + 1;
+      questionElement.innerHTML = `${questionNo}. ${currentQuestion.question}`;
+
+      currentQuestion.answer.forEach(answer => {
+        const button = document.createElement("button");
+        button.innerHTML = answer.text;
+        button.classList.add("btn");
+        button.dataset.correct = answer.correct;
+        button.addEventListener("click", selectAnswer);
+        answerButtons.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      nextButton.style.display = "none";
+      while (answerButtons.firstChild) {
+        answerButtons.removeChild(answerButtons.firstChild);
+      }
+    }
+
+    function selectAnswer(e) {
+      const selectedBtn = e.target;
+      const isCorrect = selectedBtn.dataset.correct === "true";
+
+      if (isCorrect) {
+        selectedBtn.classList.add("correct");
+        score++;
+      } else {
+        selectedBtn.classList.add("incorrect");
+      }
+
+      Array.from(answerButtons.children).forEach(button => {
+        if (button.dataset.correct === "true") {
+          button.classList.add("correct");
+        }
+        button.disabled = true;
+      });
+
+      nextButton.style.display = "block";
+    }
+
+    function showScore() {
+      resetState();
+      questionElement.innerHTML = `You scored ${score} out of ${questions.length}!`;
+      nextButton.innerHTML = "Play Again";
+      nextButton.style.display = "block";
+    }
+
+    function handleNextButton() {
+  if (currentQuestionIndex < questions.length) {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < questions.length) {
+      showQuestion();
+    } else {
+      showScore();
+    }
+  } else {
+    startQuiz(); 
+  }
+}
+
+    nextButton.addEventListener("click", handleNextButton);
+
+    startQuiz();
+  </script>
+  <footer>thanks for attendind</footer>
+</body>
+</html>

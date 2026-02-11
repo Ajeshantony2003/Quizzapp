@@ -1,0 +1,609 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Quiz</title>
+</head>
+<body>
+  <div id="quiz">
+    <h2 id="question">Question text</h2>
+
+    <input type="radio" name="answer" value="a" id="a"> a) <div id="a_text"></div><br>
+    <input type="radio" name="answer" value="b" id="b"> b) <div id="b_text"></div><br>
+    <input type="radio" name="answer" value="c" id="c"> c) <div id="c_text"></div><br>
+    <input type="radio" name="answer" value="d" id="d"> d) <div id="d_text"></div><br><br>
+
+    <button id="submit">Submit</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Which language runs in the browser?",
+        a: "Java",
+        b: "C",
+        c: "Python",
+        d: "JavaScript",
+        correct: "d"
+      }
+    ];
+
+    const questionEl = document.getElementById("question");
+    const answerEls = document.querySelectorAll("input[name='answer']");
+    const a_text = document.getElementById("a_text");
+    const b_text = document.getElementById("b_text");
+    const c_text = document.getElementById("c_text");
+    const d_text = document.getElementById("d_text");
+    const submitBtn = document.getElementById("submit");
+    const resultEl = document.getElementById("result");
+
+    let currentQuiz = 0;
+    let score = 0;
+
+    loadQuiz();
+
+    function loadQuiz() {
+      deselectAnswers();
+      if (currentQuiz < quizData.length) {
+        const currentQuizData = quizData[currentQuiz];
+        questionEl.innerText = currentQuizData.question;
+        a_text.innerText = currentQuizData.a;
+        b_text.innerText = currentQuizData.b;
+        c_text.innerText = currentQuizData.c;
+        d_text.innerText = currentQuizData.d;
+      } else {
+        questionEl.innerText = "🎉 Quiz Complete!";
+        resultEl.innerText = `Your score: ${score}/${quizData.length}`;
+        submitBtn.style.display = "none";
+      }
+    }
+
+    function getSelected() {
+      let answer;
+      answerEls.forEach(el => {
+        if (el.checked) {
+          answer = el.value;
+        }
+      });
+      return answer;
+    }
+
+    function deselectAnswers() {
+      answerEls.forEach(el => el.checked = false);
+    }
+
+    submitBtn.addEventListener("click", () => {
+      const answer = getSelected();
+      if (answer) {
+        if (answer === quizData[currentQuiz].correct) {
+          score++;
+        }
+        currentQuiz++;
+        loadQuiz();
+      } else {
+        alert("Please select an answer!");
+      }
+    });
+  </script>
+</body>
+</html> -->
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Quiz</title>
+</head>
+<body>
+
+   Header
+  <header>
+    <h1>Welcome to the Quiz</h1>
+  </header>
+
+   Middle / Main Quiz Section 
+  <main>
+    <div id="quiz">
+      <h2 id="question">Question text</h2>
+
+      <input type="radio" name="answer" value="a" id="a"> <div id="a_text"></div><br>
+      <input type="radio" name="answer" value="b" id="b"> <div id="b_text"></div><br>
+      <input type="radio" name="answer" value="c" id="c"> <div id="c_text"></div><br>
+      <input type="radio" name="answer" value="d" id="d"> <div id="d_text"></div><br><br>
+
+      <button id="submit">Submit</button>
+      <p id="result"></p>
+    </div>
+  </main>
+
+  Footer
+  <footer>
+    <p>&copy; 2025 Simple Quiz App</p>
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        question: "Which language runs in the browser?",
+        a: "Java",
+        b: "C",
+        c: "Python",
+        d: "JavaScript",
+        correct: "d"
+      },
+      {
+        question: "What does HTML stand for?",
+        a: "HyperText Markup Language",
+        b: "Home Tool Markup Language",
+        c: "Hyperlinks and Text Markup Language",
+        d: "Hyper Trainer Marking Language",
+        correct: "a"
+      },
+      {
+        question: "What does CSS stand for?",
+        a: "Colorful Style Sheets",
+        b: "Creative Style Sheets",
+        c: "Cascading Style Sheets",
+        d: "Computer Style Sheets",
+        correct: "c"
+      }
+    ];
+
+    const questionEl = document.getElementById("question");
+    const answerEls = document.querySelectorAll("input[name='answer']");
+    const a_text = document.getElementById("a_text");
+    const b_text = document.getElementById("b_text");
+    const c_text = document.getElementById("c_text");
+    const d_text = document.getElementById("d_text");
+    const submitBtn = document.getElementById("submit");
+    const resultEl = document.getElementById("result");
+
+    let currentQuiz = 0;
+    let score = 0;
+
+    loadQuiz();
+
+    function loadQuiz() {
+      deselectAnswers();
+      if (currentQuiz < quizData.length) {
+        const currentQuizData = quizData[currentQuiz];
+        questionEl.innerText = currentQuizData.question;
+        a_text.innerText = currentQuizData.a;
+        b_text.innerText = currentQuizData.b;
+        c_text.innerText = currentQuizData.c;
+        d_text.innerText = currentQuizData.d;
+      } else {
+        questionEl.innerText = "🎉 Quiz Complete!";
+        resultEl.innerText = `Your score: ${score}/${quizData.length}`;
+        submitBtn.style.display = "none";
+      }
+    }
+
+    function getSelected() {
+      let answer;
+      answerEls.forEach(el => {
+        if (el.checked) {
+          answer = el.value;
+        }
+      });
+      return answer;
+    }
+
+    function deselectAnswers() {
+      answerEls.forEach(el => el.checked = false);
+    }
+
+    submitBtn.addEventListener("click", () => {
+      const answer = getSelected();
+      if (answer) {
+        if (answer === quizData[currentQuiz].correct) {
+          score++;
+        }
+        currentQuiz++;
+        loadQuiz();
+      } else {
+        alert("Please select an answer!");
+      }
+    });
+  </script>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Quiz</title>
+</head>
+<body>
+
+  <Header 
+  <header>
+    <h1>Simple Quiz App</h1>
+  </header>
+
+  Main Quiz Area 
+  <main>
+    <div id="quiz">
+      <h2 id="question">Question text</h2>
+
+      <input type="radio" name="answer" value="a" id="a"> <div id="a_text"></div><br>
+      <input type="radio" name="answer" value="b" id="b"> <div id="b_text"></div><br>
+      <input type="radio" name="answer" value="c" id="c"> <div id="c_text"></div><br>
+      <input type="radio" name="answer" value="d" id="d"> <div id="d_text"></div><br><br>
+
+      <button id="submit">Submit</button>
+      <p id="result"></p>
+    </div>
+
+     Add New Question Button 
+    <button id="addQuestion">Add New Question</button>
+  </main>
+
+   Footer
+  <footer>
+    <p>&copy; 2025 Simple Quiz App</p>
+  </footer>
+
+  <script>
+    const quizData = [
+      {
+        question: "Which language runs in the browser?",
+        a: "Java",
+        b: "C",
+        c: "Python",
+        d: "JavaScript",
+        correct: "d"
+      },
+      {
+        question: "What does HTML stand for?",
+        a: "HyperText Markup Language",
+        b: "Home Tool Markup Language",
+        c: "Hyperlinks and Text Markup Language",
+        d: "Hyper Trainer Marking Language",
+        correct: "a"
+      }
+    ];
+
+    const questionEl = document.getElementById("question");
+    const answerEls = document.querySelectorAll("input[name='answer']");
+    const a_text = document.getElementById("a_text");
+    const b_text = document.getElementById("b_text");
+    const c_text = document.getElementById("c_text");
+    const d_text = document.getElementById("d_text");
+    const submitBtn = document.getElementById("submit");
+    const resultEl = document.getElementById("result");
+    const addQuestionBtn = document.getElementById("addQuestion");
+
+    let currentQuiz = 0;
+    let score = 0;
+
+    loadQuiz();
+
+    function loadQuiz() {
+      deselectAnswers();
+      if (currentQuiz < quizData.length) {
+        const currentQuizData = quizData[currentQuiz];
+        questionEl.innerText = currentQuizData.question;
+        a_text.innerText = currentQuizData.a;
+        b_text.innerText = currentQuizData.b;
+        c_text.innerText = currentQuizData.c;
+        d_text.innerText = currentQuizData.d;
+      } else {
+        questionEl.innerText = "🎉 Quiz Complete!";
+        resultEl.innerText = `Your score: ${score}/${quizData.length}`;
+        submitBtn.style.display = "none";
+        addQuestionBtn.style.display = "none";
+      }
+    }
+
+    function getSelected() {
+      let answer;
+      answerEls.forEach(el => {
+        if (el.checked) {
+          answer = el.value;
+        }
+      });
+      return answer;
+    }
+
+    function deselectAnswers() {
+      answerEls.forEach(el => el.checked = false);
+    }
+
+    submitBtn.addEventListener("click", () => {
+      const answer = getSelected();
+      if (answer) {
+        if (answer === quizData[currentQuiz].correct) {
+          score++;
+        }
+        currentQuiz++;
+        loadQuiz();
+      } else {
+        alert("Please select an answer!");
+      }
+    });
+
+    // Add New Question Suddenly (inserts after current)
+    addQuestionBtn.addEventListener("click", () => {
+      const newQuestion = {
+        question: "What is the capital of France?",
+        a: "Berlin",
+        b: "Madrid",
+        c: "Paris",
+        d: "Rome",
+        correct: "c"
+      };
+
+      quizData.splice(currentQuiz + 1, 0, newQuestion); // insert next
+      alert("A new question will appear next!");
+    });
+  </script>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div class="app">
+    <h1>Simple quiz</h1>
+    <div>
+      <h2 id="question">the question are</h2>
+      <div id="answe-buttons">
+        <button class="btn">answer 1</button>
+        <button class="btn">answer 2</button>
+        <button class="btn">answer 3</button>
+        <button class="btn">answer 4</button>
+      </div>
+      <button id="next-btn">next</button>
+    </div>
+
+  </div>
+  <script>
+    const question=[
+    {
+      question:"html stands for?",
+      answer:[
+      {text:"hypertext pre processor",correct:true},
+      {text:"hypertext pre processor",correct:false},
+      {text:"hypertext pre processor",correct:false},
+      {text:"hypertext pre processor",correct:false},
+      ]
+    },{
+      question:"html stands for?",
+      answer:[
+      {text:"hypertext pre processor",correct:true},
+      {text:"hypertext pre processor",correct:false},
+      {text:"hypertext pre processor",correct:false},
+      {text:"hypertext pre processor",correct:false},
+      ]
+    }
+    ];
+    const questionelemnt=document.getElementById("question");
+    const answerbutton=document.getElementById("answ-buttons");
+    const nextbutton=document.getElementById("next-btn");
+
+    let currentquestionindex=0;
+    let score=0;
+
+    function startquiz(){
+      currentquestionindex=0;
+      score=0;
+      nextbutton.innerHTML="next";
+      showquestion()
+    }
+    function showquestion(){
+      let currentquestion=question[currentquestionindex];
+      let questionno=currentquestionindex + 1;
+      questionelemnt.innerHTML=questionno + "."+currentquestion.question;
+
+      currentquestion.answer.forEach(answer=>{
+        const button=document.createElement("button")
+        button.innerHTML = answer.text;
+        button.classList.add("btn");
+        answerbutton.appendChild(button);
+      });
+    }
+    function resetstate(){
+      nextbutton.style.display="none";
+      while(answerbuttons.firstChild){
+        answerbutton.removeChild(answerbuttons.firstChild)
+      }
+    }
+
+    function selectanswer(e){
+      const selectedbtn=e.target;
+      const iscorrect = selectedbtn.dataset.correct==="true";
+      if(iscorrect){
+        selectedbtn.classList.add("correct");
+
+      }else{
+        selectedbtn.classList.add("incorrect")
+      }
+
+      Array.from(answerbuttons.children).forEach(button =>{
+        if(button.dataset.correct==="true"){
+          button.classList.add("correct");
+        }
+        button.disabled= true;
+      });
+      nextbutton.style.display="block";
+    }
+    function showscore(){
+      resetstate();
+      questionelemnt.innerHTML = 'you scorred ${score} out of ${questions.length}!';
+      nextbutton.innerHTML="play again";
+      nextbutton.style
+    }
+    function handlenextbutton(){
+
+      currentquestionindex++;
+      if(currentquestionindex<questions.length){
+        showquestion();
+      }else{
+        showscore();
+      }
+    }
+    startquiz();
+
+
+  </script>
+  
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Quiz</title>
+
+</head>
+<body>
+  <link rel="stylesheet" href="./quiz.css">
+  <header>
+  <nav class="navbar">
+    <ul>
+      <li><a href="./java.html">Java</a></li>
+      <li><a href="./python.html" >Python</a></li>
+      <li><a href="./php.html" >PHP</a></li>
+       <li><a href="./simplequiz.html" >js</a></li>
+    </ul>
+  </nav>
+  </header>
+
+  
+  <div class="app">
+    <h1>Simple Quiz</h1>
+    <div>
+      <h2 id="question">Question will appear here</h2>
+      <div id="answe-buttons"></div>
+      <button id="next-btn">Next</button>
+    </div>
+  </div>
+
+  
+  <script>
+    const questions = [
+      {
+        question: "What does HTML stand for?",
+        answer: [
+          { text: "HyperText Markup Language", correct: true },
+          { text: "HyperText Pre Processor", correct: false },
+          { text: "HighText Machine Language", correct: false },
+          { text: "Hyper Transfer Markup Language", correct: false },
+        ]
+      },
+      {
+        question: "What does CSS stand for?",
+        answer: [
+          { text: "Cascading Style Sheets", correct: true },
+          { text: "Color Style Sheets", correct: false },
+          { text: "Creative Style Sheets", correct: false },
+          { text: "Computer Style Sheets", correct: false },
+        ]
+      },
+      {
+        question: "What does JS stand for?",
+        answer: [
+          { text: "JavaStyle", correct: false },
+          { text: "JavaScript", correct: true },
+          { text: "JustScript", correct: false },
+          { text: "JScript", correct: false },
+        ]
+      }
+    ];
+
+    const questionElement = document.getElementById("question");
+    const answerButtons = document.getElementById("answe-buttons");
+    const nextButton = document.getElementById("next-btn");
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      nextButton.innerHTML = "Next";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      resetState();
+      let currentQuestion = questions[currentQuestionIndex];
+      let questionNo = currentQuestionIndex + 1;
+      questionElement.innerHTML = `${questionNo}. ${currentQuestion.question}`;
+
+      currentQuestion.answer.forEach(answer => {
+        const button = document.createElement("button");
+        button.innerHTML = answer.text;
+        button.classList.add("btn");
+        button.dataset.correct = answer.correct;
+        button.addEventListener("click", selectAnswer);
+        answerButtons.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      nextButton.style.display = "none";
+      while (answerButtons.firstChild) {
+        answerButtons.removeChild(answerButtons.firstChild);
+      }
+    }
+
+    function selectAnswer(e) {
+      const selectedBtn = e.target;
+      const isCorrect = selectedBtn.dataset.correct === "true";
+
+      if (isCorrect) {
+        selectedBtn.classList.add("correct");
+        score++;
+      } else {
+        selectedBtn.classList.add("incorrect");
+      }
+
+      Array.from(answerButtons.children).forEach(button => {
+        if (button.dataset.correct === "true") {
+          button.classList.add("correct");
+        }
+        button.disabled = true;
+      });
+
+      nextButton.style.display = "block";
+    }
+
+    function showScore() {
+      resetState();
+      questionElement.innerHTML = `You scored ${score} out of ${questions.length}!`;
+      nextButton.innerHTML = "Play Again";
+      nextButton.style.display = "block";
+    }
+
+    function handleNextButton() {
+  if (currentQuestionIndex < questions.length) {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < questions.length) {
+      showQuestion();
+    } else {
+      showScore();
+    }
+  } else {
+    startQuiz(); 
+  }
+}
+
+
+    nextButton.addEventListener("click", handleNextButton);
+
+    startQuiz();
+  </script>
+  <footer>thanks for attendind</footer>
+</body>
+</html>
